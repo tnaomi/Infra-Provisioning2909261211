@@ -1,19 +1,14 @@
 import redis
 from fastapi import APIRouter
 from typing import Any
-redis_instance = redis.Redis(
-    host="localhost",
-    port=6379,
-    decode_responses=True,
-    legacy_responses=False,
-    max_connections=20,
-    socket_connect_timeout=2,
-    socket_timeout=1,
-)
+
 router = APIRouter(
     prefix='/redis',
     tags=['Redis']
 )
+
+global redis_instance
+redis_instance: redis.Redis
 
 @router.post(path="/set-cache")
 async def set_cache(cache_key: str, cache_value: str, ttl: int = 3600):
